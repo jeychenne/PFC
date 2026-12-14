@@ -1,6 +1,6 @@
 {
     "name" : "PFC",
-    "version": "0.4",
+    "version": "0.5",
     "description":  [
         "Plugin for the PFC project.\n",
         "See http://www.projet-pfc.net"
