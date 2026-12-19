@@ -1,6 +1,6 @@
 {
     "name" : "PFC",
-    "version": "0.5",
+    "version": "0.6",
     "requires": "1.0",
     "repository": "https://github.com/jeychenne/PFC",
     "description":  [
