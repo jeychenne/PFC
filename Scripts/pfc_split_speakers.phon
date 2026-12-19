@@ -423,10 +423,10 @@ function split_speakers_file(input as String, source, speakers as List, output a
 	check_arguments(annot, source, speakers)
 	if output != input then
 		# Work on a copy, so that the annotation in the project (and any view of it) is left as it is.
-		annot = duplicate_annotation(annot, output)
+		annot = duplicate(annot, output)
 	end
 	var report = split_speakers(annot, source, speakers)
-	if get_extension(output, true) == ".textgrid" then
+	if get_extension(output, lower = true) == ".textgrid" then
 		write_as_textgrid(annot, output)
 	else
 		write_as_native(annot, output)
