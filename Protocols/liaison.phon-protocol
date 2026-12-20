@@ -1,6 +1,6 @@
 {
     "name": "Liaison coding",
-	"version": "0.2",
+	"version": "1.0",
 	"type": "coding_protocol",
 
     "separator": "",
@@ -16,7 +16,7 @@
 		 ]
 		},
 
-		{"name": "Liaison", "match_all": "[0-4]|[1-4][dfgklnprstvz]",
+		{"name": "Liaison", "match_all": "[1-4][dfgklnprstvz]|[0-4]",
 		 "values": [
 			{"match": "0", "text": "absent"},
 			{"match": "1[dfgklnprstvz]", 	"text": "present", 
@@ -32,7 +32,7 @@
 		 ]
 		},
 		
-		{"name": "Options", "match_all": "", 
+		{"name": "Options", "match_all": "h?C?", 
 		 "values": [
 		 	{"match": "h", 	"text": "pause/hesitation"},
 			{"match": "C", 	"text": "followed by a consonant"}
@@ -40,7 +40,7 @@
 		},
 		
 		
-		{"name": "Nasality", "match_all": "",
+		{"name": "Nasality", "match_all": "(?:V[ON])?",
 		 "values": [
 			{"match": "VO", 	"text": "[n] preceded by an oral vowel"},
 			{"match": "VN", 	"text": "[n] preceded by a nasal vowel"}

@@ -3,7 +3,7 @@
 #                                                                                                                      #
 # License: GPL3+                                                                                                       #
 #                                                                                                                      #
-# Created: 13/03/2019 (modified: 13/12/2026)                                                                           #
+# Created: 13/03/2019 (modified: 20/12/2026)                                                                           #
 #                                                                                                                      #
 # Purpose: Add PFC metadata to annotations in a project.                                                               #
 #                                                                                                                      #
@@ -19,14 +19,14 @@
 
 
 # Add your own extensions here if you use something more exotic
-var sound_extensions = [".wav", ".flac", ".mp3", ".WAV", ".FLAC", ".MP3"]
+local var sound_extensions = [".wav", ".flac", ".mp3", ".WAV", ".FLAC", ".MP3"]
 
 # Pattern to find metadata in a TextGrid file name. Groups: 1 = survey, 2 = speaker, 3 = task, 4 = "x" for a
 # supplementary word list.
-var re = Regex("^(...)(...)([gltm])[gw]?(x?)\\.textgrid$", "caseless")
+local var re = Regex("^(...)(...)([gltm])[gw]?(x?)\\.textgrid$", "caseless")
 
 # PFC tasks
-var tasks = {
+local var tasks = {
 	"g": "Guided conversation",
 	"l": "Free conversation",
 	"t": "Text",
@@ -35,10 +35,8 @@ var tasks = {
 }
 
 # Add metadata to a single annotation
-function add_metadata(annot)
+local function add_metadata(annot)
 	var file = get_base_name(annot.path)
-	# The new engine's Regex is stateless: match() returns a Match object (or null), and group() reads from that
-	# Match, not from the pattern.
 	var m = match(re, file)
 	if not m then
 		print("skipping '" & annot.path & "': not a PFC file name")
@@ -68,7 +66,7 @@ function add_metadata(annot)
 end
 
 # Process all the annotations in the current project
-function tag_annotations()
+local function tag_annotations()
 	var annots = get_annotations()
 	for annot in annots do
 		add_metadata(annot)

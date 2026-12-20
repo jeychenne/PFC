@@ -1,15 +1,15 @@
+# Tools for the corpora of the project Phonologie du français contemporain (PFC).
 {
-    "name" : "PFC",
-    "version": "0.6",
+    "id": "PFC",
+    "name": "PFC",
+    "version": "1.0",
     "requires": "1.0",
     "repository": "https://github.com/jeychenne/PFC",
-    "description":  [
-        "Plugin for the PFC project.\n",
-        "See http://www.projet-pfc.net"
-    ],
+    "description": "Tools for the corpora of the project Phonologie du français contemporain (PFC): metadata, separation of the speakers, and coding protocols for schwa and liaison.",
 
-    "actions" : [
+    "actions": [
         { "name": "Add metadata", "target": "add_metadata.phon" },
-        { "name": "Split speakers", "target": "split_speakers_dialog.phon" }
+        { "name": "Split speakers", "target": "split_speakers_dialog.phon" },
+        { "name": "Help", "target": "help.md" }
     ]
 }
