@@ -44,16 +44,16 @@ local function add_metadata(annot)
 	end
 	print("adding metadata to '" & annot.path & "'")
 
-	var survey = to_upper(group(m, 1))
-	var speaker = survey & to_upper(group(m, 2))
-	var suffix = group(m, 4)
+	var survey = to_upper(get_group(m, 1))
+	var speaker = survey & to_upper(get_group(m, 2))
+	var suffix = get_group(m, 4)
 
 	add_property(annot, "Survey", survey)
-	add_property(annot, "Task", tasks[to_lower(group(m, 3) & suffix)])
+	add_property(annot, "Task", tasks[to_lower(get_group(m, 3) & suffix)])
 	add_property(annot, "Speaker", speaker)
 
 	# Try to bind the annotation to its sound file: xxxyyyzw.wav, or xxxyyyz.wav.
-	var base = get_directory(annot.path) & "/" & group(m, 1) & group(m, 2) & group(m, 3)
+	var base = get_directory(annot.path) & "/" & get_group(m, 1) & get_group(m, 2) & get_group(m, 3)
 	for letter in ["w", "W", ""] do
 		for ext in sound_extensions do
 			var sound = base & letter & suffix & ext
