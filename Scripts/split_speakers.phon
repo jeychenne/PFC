@@ -33,21 +33,21 @@ import pfc_split_speakers
 #----------------------------------------------------------------------------------------------------------------------
 
 # The annotation to split.
-var input_path = ""
+local var input_path = ""
 
 # The layer that holds the transcription: its name (as a string) or its number (1 for the first layer).
-var layer = "Transcription"
+local var layer = "Transcription"
 
 # The codes of the participants: one new layer is created for each, in this order.
-var speakers = ["E", "AB"]
+local var speakers = ["E", "AB"]
 
 # Where to write the result. Set it to input_path to add the layers to the input file itself.
-var output_path = ""
+local var output_path = ""
 
 
 #----------------------------------------------------------------------------------------------------------------------
 
-var report = split_speakers_file(input_path, layer, speakers, output_path)
+local var report = split_speakers_file(input_path, layer, speakers, output_path)
 print("Split \"{input_path}\" into \"{output_path}\"")
 for line in report do
 	print(line)

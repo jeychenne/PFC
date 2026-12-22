@@ -239,7 +239,6 @@ function split_speakers(annot as Annotation, source, speakers as List)
 		texts[c] = []
 	end
 	var left_out = {}
-	var words_out = {}
 	var words_left_out = {}
 	var unknown = []
 	var carried = []
