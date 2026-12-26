@@ -2,7 +2,7 @@
 {
     "id": "PFC",
     "name": "PFC",
-    "version": "1.0",
+    "version": "1.0.1",
     "requires": "1.0",
     "repository": "https://github.com/jeychenne/PFC",
     "description": "Tools for the corpora of the project Phonologie du français contemporain (PFC): metadata, separation of the speakers, and coding protocols for schwa and liaison.",

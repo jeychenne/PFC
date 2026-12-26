@@ -1,11 +1,15 @@
+# ---
+# description: Adds the survey, the task and the speaker to the annotations of a project, according to their file names, and associates them with their sound files
+# Author: Julien Eychenne
+# License: GPL-3.0-or-later
+# ---
+
 ########################################################################################################################
 # Copyright (C) 2019 Julien Eychenne <julien.eychenne@usherbrooke.ca>                                                  #
 #                                                                                                                      #
 # License: GPL3+                                                                                                       #
 #                                                                                                                      #
-# Created: 13/03/2019 (modified: 20/12/2026)                                                                           #
-#                                                                                                                      #
-# Purpose: Add PFC metadata to annotations in a project.                                                               #
+# Created: 13/03/2019 (modified: 26/12/2026)                                                                           #
 #                                                                                                                      #
 ########################################################################################################################
 

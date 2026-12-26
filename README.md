@@ -25,6 +25,6 @@ Please report errors on the [issues page](https://github.com/jeychenne/PFC/issue
 
 The plugin is distributed under the [GNU General Public License](LICENSE), version 3 or any later version. If you use it in a publication, please cite:
 
-> Eychenne, J. (2026). *PFC plugin for Phonometrica* (version 1.0) [Computer software]. https://github.com/jeychenne/PFC
+> Eychenne, J. (2026). *PFC plugin for Phonometrica* (version 1.0.1) [Computer software]. https://github.com/jeychenne/PFC
 >
 > Durand, J., Laks, B. & Lyche, C. (2009). Le projet PFC : une source de données primaires structurées. In J. Durand, B. Laks & C. Lyche (eds), *Phonologie, variation et accents du français*, 19–61. Paris: Hermès.

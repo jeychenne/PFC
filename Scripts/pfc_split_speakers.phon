@@ -1,11 +1,15 @@
+# ---
+# description: Functions that divide a PFC transcription into one layer per speaker, used by the other scripts of the plugin
+# Author: Julien Eychenne
+# License: GPL-3.0-or-later
+# ---
+
 ########################################################################################################################
 # Copyright (C) 2026 Julien Eychenne                                                                                   #
 #                                                                                                                      #
 # License: GPL3+                                                                                                       #
 #                                                                                                                      #
 # Created: 12/12/2026                                                                                                  #
-#                                                                                                                      #
-# Purpose: Split a PFC transcription layer into one text layer per participant (functions used by the scripts).        #
 #                                                                                                                      #
 ########################################################################################################################
 
