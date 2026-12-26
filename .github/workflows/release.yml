@@ -1,0 +1,31 @@
+# Creates the GitHub release of a version when its tag (e.g. v1.0.1) is pushed. The text of the release is the section of
+# RELEASE_NOTES.md for this version; Phonometrica displays it before it updates the plugin. If the tag is pushed again,
+# the text of the release is replaced.
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          grep -qF "\"version\": \"$version\"" description.phon || { echo "::error::description.phon does not have the version $version"; exit 1; }
+          awk -v title="## $version" '/^## /{on = ($0 == title); next} on' RELEASE_NOTES.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "::error::RELEASE_NOTES.md has no section \"## $version\""; exit 1; }
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --title "PFC $version" --notes-file notes.md
+          else
+            gh release create "$TAG" --verify-tag --title "PFC $version" --notes-file notes.md
+          fi
